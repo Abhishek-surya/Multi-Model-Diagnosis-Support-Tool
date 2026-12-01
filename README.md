@@ -11,9 +11,9 @@ A machine-learning-based **Clinical Decision Support System (CDSS) prototype** t
 | Layer | Hosting Provider | Deployment URL / Details |
 | :--- | :---: | :--- |
 | **Full-Stack Production (24/7)** | **Vultr (Nginx + systemd + SSL)** | [https://64.177.40.180.sslip.io](https://64.177.40.180.sslip.io) (Swagger UI: [/docs](https://64.177.40.180.sslip.io/docs)) |
-| **Frontend Application (Mirror)** | **Vercel** | [https://multi-model-diagnosis-support-tool.vercel.app/](https://multi-model-diagnosis-support-tool.vercel.app/) |
-| **Backend REST API (Mirror)** | **Render** | [https://multi-model-diagnosis-support-tool.onrender.com](https://multi-model-diagnosis-support-tool.onrender.com) |
-| **Machine Learning Models** | **Vultr / Render (In-Memory)** | Serialized pipeline (`models/best_model_pipeline.joblib`) loaded on startup |
+| **Frontend Application** | **Vultr (Nginx Static)** | Served from `frontend/dist` at [https://64.177.40.180.sslip.io](https://64.177.40.180.sslip.io) |
+| **Backend REST API** | **Vultr (FastAPI + uvicorn)** | Proxied via Nginx to `127.0.0.1:8000` (`heartcare.service`) |
+| **Machine Learning Models** | **Vultr (In-Memory)** | Serialized pipeline (`models/best_model_pipeline.joblib`) loaded on startup |
 | **Relational Database** | **Vultr Persistent SSD / SQLite** | Scoped multi-clinician SQL tables via SQLAlchemy (`heartcare.db`) |
 
 ---
