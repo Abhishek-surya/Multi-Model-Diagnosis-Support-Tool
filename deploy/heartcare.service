@@ -1,0 +1,14 @@
+[Unit]
+Description=HeartCare FastAPI Backend
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/HeartCare
+EnvironmentFile=/opt/HeartCare/.env
+ExecStart=/opt/HeartCare/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
