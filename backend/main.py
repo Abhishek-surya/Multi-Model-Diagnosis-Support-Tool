@@ -65,16 +65,24 @@ app = FastAPI(
 )
 
 # 2. Configure CORS for local Vite frontend (and common LAN origins during host:true)
+_cors_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "https://multi-model-diagnosis-support-tool.vercel.app",
+    "https://multi-model-diagnosis-support-tool.onrender.com",
+]
+_extra_frontend_url = os.getenv("FRONTEND_URL", "").strip()
+if _extra_frontend_url:
+    for _origin in _extra_frontend_url.split(","):
+        _origin = _origin.strip().rstrip("/")
+        if _origin and _origin not in _cors_origins:
+            _cors_origins.append(_origin)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "https://multi-model-diagnosis-support-tool.vercel.app",
-        "https://multi-model-diagnosis-support-tool.onrender.com",
-    ],
+    allow_origins=_cors_origins,
     allow_origin_regex=r"https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|.*\.vercel\.app|.*\.onrender\.com)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
